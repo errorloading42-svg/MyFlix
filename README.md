@@ -75,11 +75,13 @@ Set your TMDB key and language, choose media folders and the download folder, tu
 
 ## Updates
 
-MyFlix checks the signed update manifest when it starts:
+MyFlix checks the signed update manifest at launch and periodically while the app stays open (about every 15 minutes, with jitter and backoff after errors):
 
 `https://github.com/errorloading42-svg/MyFlix/releases/latest/download/latest.json`
 
-A new version is downloaded in the background only after the manifest signature and the executable SHA-256 are verified, then installed and restarted when the app is idle. Your `data\` and `media\` folders are untouched. The current release is **v1.2.5** — see the [Releases page](https://github.com/errorloading42-svg/MyFlix/releases) for the download and release notes.
+Update status appears in the app footer and sidebar with **Check now**, **Download / Verify** and **Restart now** actions, plus a ready-to-restart prompt when a download is staged. Interrupted downloads resume, and a new version is installed only after the manifest signature and executable SHA-256 are verified. It is applied when the app is idle (or on restart), leaving your `data\` and `media\` folders untouched.
+
+**v1.2.6** makes updates more reliable: periodic checks while the app stays open, visible download/verification/ready states, resumable verified downloads, retry on failure, and idle-aware restarts. The current release is **v1.2.6** ? see the [Releases page](https://github.com/errorloading42-svg/MyFlix/releases) for the download and release notes.
 
 ## Troubleshooting
 
