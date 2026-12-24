@@ -81,7 +81,7 @@ MyFlix checks the signed update manifest at launch and periodically while the ap
 
 Update status appears in the app footer and sidebar with **Check now**, **Download / Verify** and **Restart now** actions, plus a ready-to-restart prompt when a download is staged. Interrupted downloads resume, and a new version is installed only after the manifest signature and executable SHA-256 are verified. It is applied when the app is idle (or on restart), leaving your `data\` and `media\` folders untouched.
 
-**v1.2.6** makes updates more reliable: periodic checks while the app stays open, visible download/verification/ready states, resumable verified downloads, retry on failure, and idle-aware restarts. The current release is **v1.2.6** ? see the [Releases page](https://github.com/errorloading42-svg/MyFlix/releases) for the download and release notes.
+**v1.2.6** makes updates more reliable: periodic checks while the app stays open, visible download/verification/ready states, resumable verified downloads, retry on failure, and idle-aware restarts. The current release is **v1.2.6** — see the [Releases page](https://github.com/errorloading42-svg/MyFlix/releases) for the download and release notes.
 
 ## Troubleshooting
 
