@@ -1,47 +1,90 @@
 # MyFlix
 
-MyFlix desktop app release feed (latest.json + MyFlix.exe)
+**Your movies and shows. One bench. Yours.**
 
-MyFlix is a Windows desktop app for your own movie and series library. It streams local video with range requests and resume, organizes movies and shows, pulls artwork and metadata from TMDB, and adds an Online catalog with HLS playback, downloads and subscriptions. The app is a single self-contained `MyFlix.exe`; no separate Python or Node install is needed.
+MyFlix is a Windows desktop app for your own movie and series library and an Online streaming catalog — in a single self-contained `MyFlix.exe`. Put it in a folder, run it, and keep your library, downloads and settings right beside it. No Python or Node install, no account required.
+
+![MyFlix Home](docs/screenshots/home.webp)
 
 ## Download and install
 
-1. Open the [latest release](https://github.com/errorloading42-svg/myflix-updates/releases/latest).
-2. Download `MyFlix.exe`.
-3. Put it in its own folder and double-click it. MyFlix keeps its library, `data\` and `media\`, next to the exe.
+1. Open the [latest release](https://github.com/errorloading42-svg/MyFlix/releases/latest).
+2. Download `MyFlix.exe` (Windows x64).
+3. Put it in its own writable folder and double-click it.
 
-Windows 11 and the Microsoft Edge WebView2 runtime are required for the native desktop window.
+MyFlix keeps its data next to the executable:
 
-## Automatic updates
+- `data\` — database, posters, artwork and settings
+- `media\` — your local movies and shows, plus `media\Downloads` for downloaded files
 
-MyFlix updates itself from this repository's release feed:
+**Requirements:** Windows 11 and the Microsoft Edge WebView2 runtime (included with Windows 11; if it is missing, install it from Microsoft). A free TMDB API key is optional and enables richer metadata, posters and search — add it in Settings.
 
-- On launch, the app reads the signed `latest.json` manifest from the newest release.
-- It verifies the manifest's Ed25519 signature and checks the published SHA-256 and file size.
-- A newer version is downloaded and verified before it replaces `MyFlix.exe`.
-- The update installs automatically at the 45-second idle gate, or immediately when you choose **Restart now**.
-- Your library, watch history and settings stay in place across updates.
+## What's inside
 
-The current release is **1.2.5**. The app checks this feed automatically; manual downloads always come from [Releases](https://github.com/errorloading42-svg/myflix-updates/releases).
+### Online catalog
 
-## What's new in 1.2.5
+Browse a catalog of movies and shows, search titles, inspect seasons and episodes, and start playback in the built-in HLS player.
 
-- **Next-episode playback recovery:** fixed an infinite spinner when a next episode's HLS stream parsed its manifest or reported a duration but never delivered a playable segment. A 16-second stall watchdog now fails over to the next source instead of waiting forever.
-- **Bounded stream resolution:** play and detail requests time out after 20 seconds even when another request is canceled, stale episode requests can no longer mount over a newer selection, and a failed next-episode resolve closes the ended player and shows the error on the title page with the source picker ready.
-- **Blocked or failed autoplay:** the spinner is hidden and a press-play/retry message is shown instead of leaving the loading overlay up.
-- **Episode range fixes carried from 1.2.4:** season and episode lists load through the keyless TVMaze fallback when no TMDB key is configured, season switching loads the chosen season's episodes, and next-episode selection respects known episode counts and rolls to the next season only when one exists.
+![Online catalog](docs/screenshots/online.webp)
 
-## Release feed layout
+Each title has a detail view with poster, overview, rating, genres, season and episode picker, source selection, and Play / Download / Auto-download actions.
 
-Each release tag (`v1.2.5`, etc.) carries:
+![Online series detail](docs/screenshots/online-detail.webp)
 
-| Asset | Purpose |
-| --- | --- |
-| `latest.json` | Signed update manifest with version, download URL, SHA-256, size, release notes and Ed25519 signature. |
-| `MyFlix.exe` | The Windows desktop executable for that version. |
+### Local library
 
-The stable manifest URL is:
+Point MyFlix at your folders and it scans movies and series, groups episodes by season, pulls descriptions from TMDB, and tracks what you have watched. Grids, filters, sorting and genre chips keep a larger library manageable.
 
-`https://github.com/errorloading42-svg/myflix-updates/releases/latest/download/latest.json`
+![Movies library](docs/screenshots/movies.webp)
 
-Release history is available on the [Releases page](https://github.com/errorloading42-svg/myflix-updates/releases). Older tags remain downloadable for rollback and reference; installed apps always follow the newest release.
+![Series library](docs/screenshots/series.webp)
+
+Open any title to see its artwork, metadata, cast and episode list — with resume progress and one-click playback.
+
+![Series detail](docs/screenshots/series-detail.webp)
+
+### Player
+
+The built-in player streams local files with resume support, remembers where you stopped, handles multiple audio tracks and subtitles, and moves to the next episode when you finish one.
+
+![Player](docs/screenshots/player.webp)
+
+### Downloads and auto-downloads
+
+Save files for offline watching straight from the Online catalog, or paste a direct video URL. A bandwidth cap keeps downloads from choking your connection; queued jobs can be paused, resumed and reordered. Subscribe to a show with Auto-download and new episodes land automatically.
+
+![Downloads](docs/screenshots/downloads.webp)
+
+### History
+
+Continue watching picks up exactly where you left off, with separate tabs for in-progress and already watched titles. Search, filter by movie or series, and resume with one click.
+
+![History](docs/screenshots/history.webp)
+
+### Profiles, Account and Sync
+
+Keep separate local profiles for everyone in the house — each profile has its own watch history, resume points and episode progress. Optionally sign in to sync watch history and episode progress across your devices; local files stay local and guests on LAN or Host viewers remain guest-only.
+
+![Profile, Account and Sync](docs/screenshots/profile.webp)
+
+### Settings and tools
+
+Set your TMDB key and language, choose media folders and the download folder, tune Online playback preferences, enable the ad-block Shield in the desktop app, and check optional tools such as yt-dlp (streaming page URLs) and ffmpeg (converting or merging downloads).
+
+![Settings](docs/screenshots/settings.webp)
+
+## Updates
+
+MyFlix checks the signed update manifest when it starts:
+
+`https://github.com/errorloading42-svg/MyFlix/releases/latest/download/latest.json`
+
+A new version is downloaded in the background only after the manifest signature and the executable SHA-256 are verified, then installed and restarted when the app is idle. Your `data\` and `media\` folders are untouched. The current release is **v1.2.5** — see the [Releases page](https://github.com/errorloading42-svg/MyFlix/releases) for the download and release notes.
+
+## Troubleshooting
+
+- **Blank window or won't open** — install the Edge WebView2 runtime, then launch `MyFlix.exe` again.
+- **No posters or descriptions** — add a free TMDB API key in Settings and refresh metadata.
+- **Streaming-site URLs fail in Downloads** — those need the optional yt-dlp tool; direct `.mp4`, `.mkv`, `.webm` and `.mov` URLs work without it.
+- **A download won't play or is missing audio** — install ffmpeg/ffprobe from Settings; browser-friendly MP4 (H.264 + AAC) plays everywhere.
+- **Folder permissions** — run MyFlix from a folder you can write to; database and media paths are stored relative to the app folder where possible.
