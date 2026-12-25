@@ -23,7 +23,7 @@ MyFlix keeps its data next to the executable:
 
 ### Online catalog
 
-Browse a catalog of movies and shows, search titles, inspect seasons and episodes, and start playback in the built-in player — HLS streams and embed players, with bounded stalls and automatic failover to the next source when a stream or embed playhead stops advancing.
+Browse a catalog of movies and shows, search titles, inspect seasons and episodes, and start playback in the built-in player — HLS streams and embed players (including VSEmbed), with bounded stalls and automatic failover to the next source when a stream or embed playhead stops advancing.
 
 ![Online catalog](docs/screenshots/online.webp)
 
@@ -81,7 +81,7 @@ MyFlix checks the signed update manifest at launch and periodically while the ap
 
 Update status appears in the app footer and sidebar with **Check now**, **Download / Verify** and **Restart now** actions, plus a ready-to-restart prompt when a download is staged. Interrupted downloads resume, and a new version is installed only after the manifest signature and executable SHA-256 are verified. It is applied when the app is idle (or on restart), leaving your `data\` and `media\` folders untouched.
 
-**v1.2.7** fixes an endless spinner on a new episode when an embedded player (VidFast) reached its metadata and reported "playing" while the playhead stayed at 0:00. MyFlix now counts only real playhead movement as started, polls the embed's status, and fails over to the next source when the playhead stalls — with a 3-second grace period for the provider's own server rotation and a 14-second iframe start watchdog. Automatic source failover resumes the same episode. The v1.2.6 update reliability work (periodic checks, visible download/verify/ready states, resumable downloads, idle-aware restarts) is included. The current release is **v1.2.7** — see the [Releases page](https://github.com/errorloading42-svg/MyFlix/releases) for the download and release notes.
+**v1.2.8** adds **VSEmbed** (`https://vsembed.ru`) as a selectable manual ad-supported iframe source — movies at `/embed/movie/{tmdb}`, TV at `/embed/tv/{tmdb}/{season}/{episode}` — in the source picker/settings, dub-check ids, CSP `frame-src` and the WebView2 shield allowlist. Its anti-devtool/adcheck scripts (`/assets/sbx.js`, `/assets/adcheck.js`, `/assets/disable-devtool.js`) and root hash popunder loader are blocked by exact shield URL overrides while the embed wrapper, `/vs_src.php` and the inner player frame stay allowed. The catalog now lists 11 providers: Auto, VixSrc and nine ad-supported iframe embeds (VidLink, VidFast, VidNest, Vidsrc, 2Embed, VidPrime, VidEasy, Viduki, VSEmbed). The v1.2.7 iframe playhead-stall failover and v1.2.6 update reliability work are included. The current release is **v1.2.8** — see the [Releases page](https://github.com/errorloading42-svg/MyFlix/releases) for the download and release notes.
 
 ## Troubleshooting
 
