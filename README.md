@@ -23,7 +23,7 @@ MyFlix keeps its data next to the executable:
 
 ### Online catalog
 
-Browse a catalog of movies and shows, search titles, inspect seasons and episodes, and start playback in the built-in HLS player.
+Browse a catalog of movies and shows, search titles, inspect seasons and episodes, and start playback in the built-in player — HLS streams and embed players, with bounded stalls and automatic failover to the next source when a stream or embed playhead stops advancing.
 
 ![Online catalog](docs/screenshots/online.webp)
 
@@ -81,7 +81,7 @@ MyFlix checks the signed update manifest at launch and periodically while the ap
 
 Update status appears in the app footer and sidebar with **Check now**, **Download / Verify** and **Restart now** actions, plus a ready-to-restart prompt when a download is staged. Interrupted downloads resume, and a new version is installed only after the manifest signature and executable SHA-256 are verified. It is applied when the app is idle (or on restart), leaving your `data\` and `media\` folders untouched.
 
-**v1.2.6** makes updates more reliable: periodic checks while the app stays open, visible download/verification/ready states, resumable verified downloads, retry on failure, and idle-aware restarts. The current release is **v1.2.6** — see the [Releases page](https://github.com/errorloading42-svg/MyFlix/releases) for the download and release notes.
+**v1.2.7** fixes an endless spinner on a new episode when an embedded player (VidFast) reached its metadata and reported "playing" while the playhead stayed at 0:00. MyFlix now counts only real playhead movement as started, polls the embed's status, and fails over to the next source when the playhead stalls — with a 3-second grace period for the provider's own server rotation and a 14-second iframe start watchdog. Automatic source failover resumes the same episode. The v1.2.6 update reliability work (periodic checks, visible download/verify/ready states, resumable downloads, idle-aware restarts) is included. The current release is **v1.2.7** — see the [Releases page](https://github.com/errorloading42-svg/MyFlix/releases) for the download and release notes.
 
 ## Troubleshooting
 
